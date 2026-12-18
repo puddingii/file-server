@@ -4,6 +4,7 @@ import pg from 'pg';
 
 import {
 	createInfrastructureConfig,
+	createTestPng,
 	ensureKafkaTopic,
 	fetchJson,
 	getFreePort,
@@ -277,10 +278,7 @@ const runScenario = async () => {
 		'x-client-api-key': otherKeyResult.apiKey,
 	};
 
-	const imageBuffer = Buffer.from(
-		'iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAIAAAD91JpzAAAAFElEQVR42mP8z8AARAwMjDAGAAANHQEDasKb6QAAAABJRU5ErkJggg==',
-		'base64',
-	);
+	const imageBuffer = createTestPng();
 	const form = new FormData();
 	form.set('path', 'system-e2e/image');
 	form.set(

@@ -2,7 +2,7 @@ import { ConflictException } from '@nestjs/common';
 import { createHash } from 'crypto';
 import { copyFile, mkdir, rm, stat, utimes, writeFile } from 'fs/promises';
 import * as path from 'path';
-import sharp from 'sharp';
+import type { OutputInfo } from 'sharp';
 import { Root } from 'src/enum';
 import {
 	ImageFilesystemStore,
@@ -18,7 +18,7 @@ class CopyStrategy extends SharpStrategy {
 	async compressAndSave(info: {
 		from: string;
 		to: string;
-	}): Promise<sharp.OutputInfo> {
+	}): Promise<OutputInfo> {
 		await copyFile(info.from, info.to);
 		const result = await stat(info.to);
 
@@ -28,6 +28,7 @@ class CopyStrategy extends SharpStrategy {
 			width: 1,
 			height: 1,
 			channels: 4 as const,
+			hasAlpha: true,
 			premultiplied: false,
 		};
 	}
@@ -37,7 +38,7 @@ class PartialFailureStrategy extends CopyStrategy {
 	override async compressAndSave(info: {
 		from: string;
 		to: string;
-	}): Promise<sharp.OutputInfo> {
+	}): Promise<OutputInfo> {
 		await writeFile(info.to, 'partial-output');
 		throw new Error('injected disk write failure');
 	}
@@ -47,7 +48,7 @@ class WrongMetadataStrategy extends CopyStrategy {
 	override async compressAndSave(info: {
 		from: string;
 		to: string;
-	}): Promise<sharp.OutputInfo> {
+	}): Promise<OutputInfo> {
 		const output = await super.compressAndSave(info);
 		return { ...output, size: output.size + 1 };
 	}

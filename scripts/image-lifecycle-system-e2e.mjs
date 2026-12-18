@@ -20,6 +20,7 @@ import pg from 'pg';
 
 import {
 	createInfrastructureConfig,
+	createTestPng,
 	fetchJson,
 	getFreePort,
 	migrateDatabase,
@@ -591,10 +592,7 @@ async function prepareReconciliationFixtureAndAssertLease() {
 		mkdir(resolve(assetDirectory, '.staging'), { recursive: true }),
 		mkdir(storageTempRoot, { recursive: true }),
 	]);
-	const image = Buffer.from(
-		'iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAIAAAD91JpzAAAAFElEQVR42mP8z8AARAwMjDAGAAANHQEDasKb6QAAAABJRU5ErkJggg==',
-		'base64',
-	);
+	const image = createTestPng();
 	await Promise.all([
 		writeFile(sourcePath, image),
 		writeFile(orphanPath, image),
@@ -1177,10 +1175,7 @@ async function requestImageUpload(
 	idempotencyKey,
 	originalName,
 ) {
-	const image = Buffer.from(
-		'iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAIAAAD91JpzAAAAFElEQVR42mP8z8AARAwMjDAGAAANHQEDasKb6QAAAABJRU5ErkJggg==',
-		'base64',
-	);
+	const image = createTestPng();
 	const form = new FormData();
 	form.set('path', imagePath);
 	form.set('file', new Blob([image], { type: 'image/png' }), originalName);
@@ -1957,10 +1952,7 @@ async function prepareReconciliationCapacityFixture(clientServiceId) {
 		rm(capacityInboundTempPath, { force: true }),
 	]);
 	const assetIdPrefix = `${fixturePrefix}-capacity-asset-`;
-	const image = Buffer.from(
-		'iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAIAAAD91JpzAAAAFElEQVR42mP8z8AARAwMjDAGAAANHQEDasKb6QAAAABJRU5ErkJggg==',
-		'base64',
-	);
+	const image = createTestPng();
 	const checksum = createHash('sha256').update(image).digest('hex');
 	const staleAt = new Date(Date.now() - 10 * 60_000);
 	const files = Array.from({ length: 5_000 }, (_, index) => {

@@ -1,4 +1,4 @@
-import sharp from 'sharp';
+import sharp, { type OutputInfo } from 'sharp';
 import {
 	HttpException,
 	Injectable,
@@ -44,7 +44,7 @@ export class SharpStrategy extends AbstractStrategy<typeof sharp> {
 		sharp.concurrency(readPositiveInteger(process.env.SHARP_CONCURRENCY, 2));
 	}
 
-	async compressAndSave(..._args: unknown[]): Promise<sharp.OutputInfo> {
+	async compressAndSave(..._args: unknown[]): Promise<OutputInfo> {
 		throw new Error('Overriding error.');
 	}
 

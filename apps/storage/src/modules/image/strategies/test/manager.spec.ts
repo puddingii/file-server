@@ -5,7 +5,7 @@ import {
 } from '@nestjs/common';
 import { copyFile, mkdir, readdir, rm, stat, writeFile } from 'fs/promises';
 import * as path from 'path';
-import sharp from 'sharp';
+import sharp, { type OutputInfo } from 'sharp';
 import { Root } from 'src/enum';
 import { SharpStrategy } from '.././sharp';
 import { createPreGeneratedVariantName, ImageManager } from '.././manager';
@@ -14,7 +14,7 @@ class CopyStrategy extends SharpStrategy {
 	async compressAndSave(info: {
 		from: string;
 		to: string;
-	}): Promise<sharp.OutputInfo> {
+	}): Promise<OutputInfo> {
 		await copyFile(info.from, info.to);
 		const result = await stat(info.to);
 
@@ -24,6 +24,7 @@ class CopyStrategy extends SharpStrategy {
 			width: 1,
 			height: 1,
 			channels: 4 as const,
+			hasAlpha: true,
 			premultiplied: false,
 		};
 	}
