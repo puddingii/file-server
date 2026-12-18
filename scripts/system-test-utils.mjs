@@ -10,6 +10,13 @@ export const composeFile = resolve(
 	'docker/docker-compose.system-e2e.yml',
 );
 
+// Valid 2x2 RGB PNG; reject malformed fixtures instead of relaxing image validation.
+export const createTestPng = () =>
+	Buffer.from(
+		'iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAIAAAD91JpzAAAACXBIWXMAAAPoAAAD6AG1e1JrAAAAE0lEQVQImWP4z8DwnwGM/zMwAAAf7gP9qS/A4gAAAABJRU5ErkJggg==',
+		'base64',
+	);
+
 export const sleep = (milliseconds) =>
 	new Promise((resolveSleep) => setTimeout(resolveSleep, milliseconds));
 
