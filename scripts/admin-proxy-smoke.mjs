@@ -66,7 +66,7 @@ export async function runAdminProxySmoke({ network, label }) {
 			`BACKEND_INSTANCE=${instance}`,
 			'--env',
 			`EXPECTED_PROXY_SECRET=${proxySecret}`,
-			'node:22.15.0-alpine',
+			'node:22.24.0-alpine',
 			'node',
 			'-e',
 			backendProgram,
@@ -213,7 +213,7 @@ export async function runAdminProxySmoke({ network, label }) {
 			label,
 			'--network',
 			network,
-			'node:22.15.0-alpine',
+			'node:22.24.0-alpine',
 			'sleep',
 			'300',
 		]);

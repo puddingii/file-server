@@ -63,9 +63,7 @@ export class ImageManager {
 				.digest('hex');
 			await rename(stagingPath, finalPath);
 
-			return Object.assign(result as object, { checksum }) as Awaited<
-				ReturnType<T['compressAndSave']>
-			> & { checksum: string };
+			return Object.assign(result, { checksum });
 		} catch (error) {
 			await rm(stagingPath, { force: true });
 			throw error;

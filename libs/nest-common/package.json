@@ -16,9 +16,10 @@
 		"test:e2e": "pnpm exec jest --config ./test/jest-e2e.json --passWithNoTests"
 	},
 	"dependencies": {
-		"@nestjs/common": "^11.1.27",
+		"@nestjs/common": "11.2.14",
 		"@nestjs/mapped-types": "^2.1.1",
-		"nest-typed-config": "^2.10.1"
+		"nest-typed-config": "^2.10.1",
+		"axios": "1.22.0"
 	},
 	"devDependencies": {
 		"@file/tsconfig": "workspace:*"

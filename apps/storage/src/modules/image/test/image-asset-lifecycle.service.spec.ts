@@ -1,6 +1,6 @@
 import { copyFile, mkdir, rm, stat, utimes, writeFile } from 'fs/promises';
 import * as path from 'path';
-import sharp from 'sharp';
+import type { OutputInfo } from 'sharp';
 import { Root } from 'src/enum';
 import {
 	ImageAssetLifecycleMetadataPort,
@@ -19,7 +19,7 @@ class CopyStrategy extends SharpStrategy {
 	async compressAndSave(info: {
 		from: string;
 		to: string;
-	}): Promise<sharp.OutputInfo> {
+	}): Promise<OutputInfo> {
 		await copyFile(info.from, info.to);
 		const result = await stat(info.to);
 		return {
@@ -28,6 +28,7 @@ class CopyStrategy extends SharpStrategy {
 			width: 2,
 			height: 3,
 			channels: 4 as const,
+			hasAlpha: true,
 			premultiplied: false,
 		};
 	}
